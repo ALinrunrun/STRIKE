@@ -34,7 +34,7 @@ NUMBER_1 = 256 #2
 NUMBER_2 = 32 #2
 
 STRUC_BEAM = 3 #4
-STRUC_EARLY_STOP = 3 #5
+STRUC_EARLY_STOP = 2 #5
 IDENT_EARLY_STOP = 2 #6
 
 print("===== Hyperparameters =====")
@@ -218,7 +218,7 @@ class Strike_Attacker(object):
                     unique_scored = {}
                     for snippet, sim in candidates_scored:
                         temp_code, _ = merge_code(
-                            code, new_snippet, start, end, indent_len
+                            code, snippet, start, end, indent_len
                         )
                         if ast_has_error(temp_code):
                             # print("[Skip invalid snippet]")

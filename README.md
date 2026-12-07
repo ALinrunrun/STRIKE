@@ -321,7 +321,7 @@ NUMBER_1 = 256 #2
 NUMBER_2 = 32 #2
 
 STRUC_BEAM = 3 #4
-STRUC_EARLY_STOP = 3 #5
+STRUC_EARLY_STOP = 2 #5
 IDENT_EARLY_STOP = 2 #6
 ```
 
@@ -346,10 +346,3 @@ As shown below, STRIKE consistently outperforms existing black-box attacks (**CO
 - **AMQ**: Average Model Queries  
 - **ART**: Average Running Time  
 - **ACS**: Average Code Similarity
-
-
-## Example of Adversarial Code Generation Pipeline
-
-![Example](LLM4DCM.png)
-
-

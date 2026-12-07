@@ -184,7 +184,7 @@ class Strike_Attacker(object):
                     unique_scored = {}
                     for snippet, sim in candidates_scored:
                         temp_code, _ = merge_code(
-                            code, new_snippet, start, end, indent_len
+                            code, snippet, start, end, indent_len
                         )
                         if ast_has_error(temp_code):
                             # print("[Skip invalid snippet]")
