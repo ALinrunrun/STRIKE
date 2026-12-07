@@ -49,15 +49,15 @@ NUMBER_2 = 32
 FIXED_LABEL = 0
 
 LEVEL_1 = [
-    """Insert 1–4 lines of additional code into this Java control flow structures — preferably reusing existing variables or objects — so that it resembles code a developer might temporarily insert for internal checks or variable inspection, even the creation of temporary variables. Preserve the original code exactly when inserting, add only new lines, and return the full modified code without any explanations or comments.
+    """Insert 1–4 semantically inert local lines into the given code block. The inserted lines should resemble developer-like temporary checks or local variable inspections, but must not perform I/O, call external methods, modify existing variables, change control flow, throw exceptions, or alter return values. Reuse existing variables only in read-only expressions whenever possible. Preserve the original code exactly when inserting, add only new lines, and return the full modified code without explanations or comments.
 """
 ]
 LEVEL_2 = [
-    """Convert this Java control structure, with the main change applied to the control handle, into a semantically equivalent alternative. Return only the complete modified code, without any explanations or comments.
+    """Rewrite this control structure into a semantically equivalent alternative form while preserving the original branch condition, loop bounds, body statements, side effects, and exception behavior. Return only the complete modified code without explanations or comments.
 """
 ]
 LEVEL_3 = [
-    """Reorder the lines in the following code snippet that do not depend on each other. Return only the reordered version of the original code snippet — do not add, remove, or modify any lines, and include no explanations or comments.
+    """Reorder only mutually independent statements in the following code snippet. Preserve every original statement exactly. Do not add, remove, or modify any statement. Return only the complete reordered code, without explanations or comments.
 """
 ]
 TEMPLATES = [LEVEL_1, LEVEL_2, LEVEL_3]
@@ -150,7 +150,7 @@ class Strike_Attacker(object):
                             prompts.append(full_prompt)
 
                         # query the llm and get answers
-                        max_new_tokens = 1024
+                        max_new_tokens = 256
                         generated = self.query_model(prompts, int(max_new_tokens), divide=True)
 
                     candidates_code_list = []
@@ -236,7 +236,8 @@ class Strike_Attacker(object):
                     input_ids=inputs["input_ids"],
                     attention_mask=attention_mask,
                     do_sample=True,
-                    temperature=0.5,
+                    temperature=0.8,
+                    top_p=0.95,
                     max_new_tokens=max_gen_tokens,
                     num_return_sequences=1,
                 )
